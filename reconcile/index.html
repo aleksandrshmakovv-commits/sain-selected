@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#005844">
+  <title>Сверка · Поставки</title>
+  <meta name="description" content="Сопоставьте заказ, счёт и акт приёмки. Количество, цена и расхождения в одной таблице.">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" href="./vendor/inter-bold.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong class="brand"><img src="./mark.svg" height="37" width="37" alt="">Сверка</strong><span class="division">Закупки</span>
+    <div class="actions">
+      <button class="text" data-act="help" aria-label="Как работает"><span class="desk">Как работает</span><span class="phone" data-icon="question"></span></button>
+      <button class="primary" data-act="new"><span data-icon="plus"></span>Новая сверка</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="lead">
+      <div class="leadTitle">
+        <h1 id="title"></h1>
+        <div class="relative">
+          <button data-act="menu" id="toggle" aria-expanded="false" aria-controls="examples">Примеры <span data-icon="down"></span></button>
+          <div class="menu" hidden id="examples"></div>
+        </div>
+      </div>
+      <button class="export" data-act="export" aria-label="Экспорт сверки в CSV" title="Экспорт в CSV"><span data-icon="export"></span><span class="desk">Экспорт</span><span class="phone">CSV</span></button>
+      <p class="meta" id="meta"></p>
+    </section>
+    <section class="card files" id="files" aria-label="Исходные документы"></section>
+    <div id="work"></div>
+    <footer><span data-icon="shield"></span>Обработка на устройстве<span class="dot">·</span><button class="text" data-act="help">О модели и данных</button></footer>
+    <noscript>Чтобы сопоставить документы, включите JavaScript в браузере.</noscript>
+  </main>
+  <dialog id="modal" aria-labelledby="modalHeading"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+<div style="display:flex;gap:24px;justify-content:center;color:#282828;background:#f8f7f4;padding:18px;font:600 14px Arial"><a style="color:inherit" href="../cases/reconcile.html">← О проекте</a><a style="color:inherit" href="../#works">Все работы SAIN</a></div></body>
+</html>

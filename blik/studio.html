@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Конструктор · БЛИК</title><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="studio.css">
+ <header><a class="logo" href="./">БЛИК<svg viewBox="0 0 24 26"><path d="M13 0H23L14 10H22L2 26L9 14H2Z"/></svg></a><small>Москва · Неон на заказ</small><nav><a href="collection.html">Коллекция</a><a aria-current="page" href="studio.html">Конструктор</a><a href="install.html">Монтаж</a><a href="brief.html">Мои макеты</a></nav></header>
+ <main><div class="line"><h1>Конструктор</h1><a href="collection.html">Сменить образец</a></div><div class="split">
+<div><div class="preview"><canvas id="view" tabindex="0" aria-label="Примерка. Перемещайте надпись пальцем или стрелками"></canvas>
+<span id="size"></span><button id="light" aria-pressed="true">● Свет вкл.</button></div>
+<div class="line walls"><div id="scenes"></div><small>Тяните надпись по стене</small></div></div>
+<div class="panel"><label>Текст вывески<input type="text" id="word" autocomplete="off" maxlength="12"></label><div id="warning" role="alert"></div>
+<div class="line">Цвет свечения <span id="tone"></span></div><div id="colors"></div>
+<label for="width" class="line">Ширина <b id="cm"></b></label><input id="width" type="range" min="60" max="240" step="5">
+<label class="check"><input type="checkbox" id="mount"> С монтажом в Москве</label>
+<details><summary>Состав расчёта</summary><div id="parts"></div></details>
+<div class="line"><strong id="sum"></strong><button id="keep" class="primary">Сохранить ↗</button></div>
+<small>Демо · Размеры по оси трубки. Масштаб на стене условный. Расчёт без доставки и замера.</small></div></div></main><footer><span>БЛИК / Москва · Демо студии SAIN</span><a href="../cases/blik.html">О проекте</a><a href="../">Все проекты ↗</a></footer>
+ <script type="module" src="studio.js"></script></html>

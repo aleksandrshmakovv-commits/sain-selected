@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Полка · Пополнение склада</title><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="../"><i></i>Полка</a><nav><a href="#calc">Расчёт</a><button id="log">История</button><button id="import">Импорт CSV</button></nav><a class="case" href="../cases/stock.html">О кейсе</a></header>
+<main><h1>Пополнение склада</h1>
+<form id="calc"><label>Бюджет, ₽<input type="number" id="budget" value="500000"></label><label>Горизонт, дней<input type="number" value="21" id="horizon"></label><button class="primary">Пересчитать</button></form>
+<div class="row tip"><button id="math">Как работает расчёт</button><small id="stats"></small></div>
+<table><thead><tr><th><input type="checkbox" id="all" aria-label="Все позиции"></th><th>SKU</th><th>Наименование</th><th>Остаток, шт.</th><th>Дней запаса</th><th>Нужно, шт.</th><th>В заказ, шт.</th><th>Сумма, ₽</th></tr></thead><tbody></tbody></table>
+<footer><span>Демо · Склад в Москве · Выберите SKU для разбора</span><a href="../">Все проекты SAIN</a></footer>
+</main><div class="summary"><span id="count"></span><strong aria-live="polite" id="total"></strong><button class="primary" id="review">Проверить заказ</button></div>
+<dialog></dialog><script type="module" src="app.js"></script></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Свод · Ремонт квартир и домов в Москве</title>
+<meta name="description" content="Ремонт квартир и домов в Москве и области. Сравните отделку до и после, подберите пакет ремонта и рассчитайте предварительную смету. Демонстрационный сайт.">
+<meta name="theme-color" content="#2b1d16"><meta name="robots" content="noindex">
+<link rel="preload" href="hero.webp" as="image"><link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<svg width="0" height="0" aria-hidden="true" class="icons"><defs>
+<symbol id="vault" viewBox="0 0 42 40"><path d="M1 39V21a20 20 0 0140 0v18M9 39V21a12 12 0 0124 0v18M17 39V21a4 4 0 018 0v18" stroke-width="1.55"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol></defs></svg>
+<main>
+<section class="hero" id="start" aria-label="Интерьеры">
+<div class="photos" aria-hidden="true">
+<img src="hero.webp" alt="" class="active" fetchpriority="high">
+<img src="bedroom.webp" alt="" fetchpriority="low"><img src="country.webp" alt="" fetchpriority="low">
+</div>
+<header class="wrap"><a class="brand" href="#start" aria-label="Свод, к началу"><svg><use href="#vault"/></svg>СВОД</a>
+<nav id="menu"><a href="#inside">Интерьер</a><a href="#price">Смета</a><a href="#process">Этапы</a><a href="#reviews">Отзывы</a></nav>
+<a href="#price" class="outline">Обсудить ремонт</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span></button></header>
+<div class="wrap cover">
+<h1>Ремонт квартир<br><em>и домов</em></h1>
+<p>Составим смету и график работ до начала ремонта.</p>
+<a class="button" href="#price">Рассчитать смету</a>
+</div>
+<div class="wrap hero-meta"><span class="location">Москва и область</span>
+<div class="carousel"><span id="project" aria-live="polite">Квартира у парка · 64 м²</span>
+<button class="round" data-slide="-1" aria-label="Предыдущий интерьер"><svg><use href="#prev"/></svg></button>
+<button class="round" data-slide="1" aria-label="Следующий интерьер"><svg><use href="#next"/></svg></button></div></div>
+</section>
+<section class="wrap section" id="inside">
+<h2>До и после</h2>
+<div class="compare-layout">
+<div class="compare" style="--split:48%">
+<img src="hero.webp" alt="Гостиная со стеной из ореха и светлым диваном после ремонта">
+<img class="before" src="before.webp" alt="Та же гостиная до начала отделочных работ" loading="lazy">
+<span class="marker"><i><svg><use href="#prev"/></svg><svg><use href="#next"/></svg></i></span>
+<input id="split" type="range" min="0" max="100" value="48" aria-label="Доля интерьера до ремонта">
+<span class="label lhs">До</span><span class="label rhs">После</span>
+</div>
+<aside><p>За панелями из ореха скрыли шкафы. Полки встроили в нишу и добавили мягкую подсветку. Так в гостиной стало больше места для отдыха.</p>
+<div class="facts"><strong>Квартира у парка</strong><span>64 м² · Москва</span><small>Визуализация одного интерьера. Передвиньте разделитель для сравнения.</small></div></aside>
+</div></section>
+<section class="wrap section" id="price">
+<div class="estimate-header"><h2>Смета ремонта</h2>
+<div class="meter"><div><label for="area">Площадь</label><output id="sqm" for="area">64 м²</output></div><div class="rail"><input id="area" type="range" min="20" max="240" value="64" step="1"><div class="ends"><span>20 м²</span><span>240 м²</span></div></div></div></div>
+<div class="estimate-grid">
+<fieldset class="tiers"><legend class="sr">Пакет ремонта</legend>
+<label><input name="plan" type="radio" value="0"><span>Косметический<small>Стены, покрытия, плинтусы</small></span><i></i></label>
+<label><input name="plan" type="radio" value="1" checked><span>Капитальный<small>Демонтаж, коммуникации, черновая и чистовая отделка</small></span><i></i></label>
+<label><input name="plan" type="radio" value="2"><span>По проекту<small>Капитальный ремонт, проект и авторский надзор</small></span><i></i></label></fieldset>
+<article class="result" aria-live="polite"><div class="rate"><span id="tariff">18 000 ₽/м²</span><span id="timing">8–10 недель</span></div>
+<strong id="total">1 152 000 ₽</strong>
+<button class="button" id="apply">Подготовить заявку</button></article></div>
+<p class="notice">Предварительная стоимость работ без материалов, мебели и техники. Точная смета и сроки зависят от состояния объекта и объёма работ.</p>
+</section>
+<section class="wrap section" id="process"><div class="process-header"><h2>Ход работ</h2><p>Гарантия на работы · 3 года</p></div>
+<details><summary>Обмер и смета <span>2–4 дня</span></summary><p>Проверяем стены и перекрытия, уточняем точки электрики и сантехники. Согласуем смету по помещениям и календарный план.</p></details>
+<details><summary>Подготовка и отделка <span>по графику</span></summary><p>Защищаем то, что останется в интерьере. Сначала выполняем демонтаж и скрытые работы, затем укладываем покрытия и устанавливаем чистовую электрику. На каждом этапе сверяемся с планом.</p></details>
+<details><summary>Приёмка и гарантия <span>1–3 дня</span></summary><p>Вместе сверяем результат со сметой и фиксируем замечания. После устранения недочётов передаём документы. Гарантия на выполненные работы начинается с подписания акта.</p></details>
+</section>
+<section class="wrap section quotes" id="reviews"><div><h2>Отзывы</h2><small>Примеры для демосайта</small></div><div><blockquote aria-live="polite" id="opinion">Пока шёл ремонт, я жила в другом городе. Каждую пятницу мне присылали фотографии и короткий план на следующую неделю.</blockquote>
+<div class="byline"><span id="by">Анна · квартира у парка</span><button class="round" data-quote="-1" aria-label="Предыдущий отзыв"><svg><use href="#prev"/></svg></button><button class="round" data-quote="1" aria-label="Следующий отзыв"><svg><use href="#next"/></svg></button></div></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#start"><svg><use href="#vault"/></svg>СВОД</a><small>Москва и область · Демо-концепт SAIN. Все данные условны.</small><a class="outline" href="#price">Обсудить ремонт</a></div></footer>
+<dialog id="request" aria-labelledby="modal-heading"><button class="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button>
+<h2 id="modal-heading">Ваша заявка</h2><p>Сообщение для мессенджера. Можно добавить детали и скопировать текст.</p>
+<textarea id="message" rows="6" aria-label="Текст заявки" maxlength="1600"></textarea>
+<div class="actions"><button id="copy" class="button">Скопировать</button><button id="share" class="outline" hidden>Поделиться</button></div><p role="status" id="feedback"></p>
+<small>Демоверсия. Автоматической отправки нет.</small></dialog>
+<div style="display:flex;gap:24px;justify-content:center;color:#282828;background:#f8f7f4;padding:18px;font:600 14px Arial"><a style="color:inherit" href="../cases/renovation.html">← О проекте</a><a style="color:inherit" href="../#works">Все работы SAIN</a></div></body></html>

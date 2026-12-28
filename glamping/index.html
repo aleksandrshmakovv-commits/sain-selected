@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Затишье · Глэмпинг у воды в Подмосковье</title>
+<meta name="description" content="Три домика в сосновом лесу в часе от Москвы. Выберите дом и даты, добавьте купель или каноэ, проверьте свободные ночи. Демонстрационное бронирование.">
+<link rel="icon" href="icon.svg"><link rel="preload" as="image" href="hero.webp">
+<link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="stay.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="date" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="23" rx="3"/><path d="M9 3v6m14-6v6M3 13h26"/></symbol>
+<symbol id="people" viewBox="0 0 32 32"><circle cx="11" cy="10" r="5.6"/><path d="M1 28c0-7 4-10 10-10s10 3 10 10M21 5a5 5 0 0 1 0 10m2 3c5 .4 8 4 8 9"/></symbol>
+<symbol id="bed" viewBox="0 0 32 32"><path d="M3 26v-7q0-4 3-4h20q3 0 3 4v7M3 22h26M6 15V8q0-3 3-3h14q3 0 3 3v7M9 15v-4h5v4m4 0v-4h5v4"/></symbol>
+<symbol id="fire" viewBox="0 0 32 32"><path d="M6 14c-6 9 2 15 10 15s14-7 9-16c-1 4-3 4-3 4C24 10 19 5 14 2c1 10-4 9-4 16zM12 28c-4-4 2-7 4-11 0 4 7 7 3 11"/></symbol>
+<symbol id="water" viewBox="0 0 32 32"><path d="M3 15h26l-4 10H7zM10 25v3m12-3v3M10 11c-4-4 4-5 0-9m6 9c-4-4 4-5 0-9m6 9c-4-4 4-5 0-9"/></symbol>
+<symbol id="mount" viewBox="0 0 32 32"><path d="M1 26 15 5l14 21M10 26 22 10l9 15M9 14l4 4 3-4 3 2"/></symbol>
+<symbol id="cook" viewBox="0 0 32 32"><path d="M3 9h26M6 9v14q0 3 3 3h14q3 0 3-3V9M2 14h4m20 0h4M11 9V7q0-3 3-3h4q3 0 3 3v2"/></symbol>
+</svg>
+<main id="top">
+<section class="hero">
+<header><div class="topbar"><a href="#top" class="brand"><img src="mark.svg" alt="" width="68" height="48">затишье</a>
+<nav id="menu"><a href="#cabins">Домики</a><a href="#map">На карте</a><a href="#activities">Досуг</a><a href="#location">Как доехать</a></nav>
+<button class="border-btn" data-book>Забронировать</button>
+<button aria-label="Меню" aria-controls="menu" aria-expanded="false" id="toggle"><i></i><i></i></button></div></header>
+<div class="hero-text wrap">
+<h1>Пора<br><em>в тишину</em></h1>
+<p>Три домика у воды в сосновом лесу, <br>в часе от Москвы.</p>
+<button id="watch"><i><svg viewBox="0 0 32 32" width="26" height="26"><path d="M10 6v20l17-10z" fill="currentColor"/></svg></i>Смотреть видео</button>
+</div>
+<div class="search-wrap wrap"><div class="search">
+<button class="entry" data-book><svg class="icon"><use href="#date"/></svg><span id="arrive">Заезд</span></button>
+<button class="entry" data-book><svg class="icon"><use href="#date"/></svg><span id="leave">Выезд</span></button>
+<button id="guests" class="entry"><svg class="icon"><use href="#people"/></svg><span id="howmany">Гости</span></button>
+<button id="find" class="button">Найти домик</button></div></div></section>
+<section class="wrap section" id="cabins">
+<h2>Выберите домик</h2>
+<div class="tabs" data-cabins role="group" aria-label="Выберите домик"><button>Ольха</button><button>Ива</button><button>Мох</button></div>
+<div class="stay">
+<button class="photo" id="photo"><img id="photo-main" loading="lazy" src="olha.webp" alt="Домик Ольха на берегу реки"><span>Все фото</span></button>
+<div class="cabin-data"><h3 id="cabin-name">Ольха</h3><div id="size">2 гостя · 30 м²</div>
+<ul id="amenities"></ul>
+<p>от <strong id="from">6 900 ₽</strong> / ночь</p><button class="button" id="pick-cabin">Выбрать даты</button></div>
+</div></section>
+<section id="map"><div class="wrap world">
+<div class="map-copy"><h2>Где что <br>находится</h2><p id="where" aria-live="polite"></p><div class="tabs" data-cabins aria-label="Домики на 3D-карте"><button>Ольха</button><button>Ива</button><button>Мох</button></div>
+<p class="hint">Поверните 3D-карту пальцем или мышью. Метки переключают домики.</p>
+</div>
+<div class="canvas-wrap">
+<canvas id="scene" role="img" aria-label="Интерактивная 3D-карта трёх домиков. Стрелки поворачивают карту, Home сбрасывает вид." tabindex="0"></canvas>
+<div class="pins" data-cabins><button aria-label="Показать Ольху"></button><button aria-label="Показать Иву"></button><button aria-label="Показать Мох"></button></div>
+<div class="spin"><button data-turn="-1" aria-label="Повернуть влево">↶</button><button data-turn="0">Исходный вид</button><button data-turn="1" aria-label="Повернуть вправо">↷</button></div>
+</div></div></section>
+<section class="section wrap" id="activities"><h2>Чем заняться</h2>
+<div class="things"></div>
+<div class="package"><h3>Пакеты отдыха</h3><div id="packages"></div><div class="package-bottom"><span id="total-extra" aria-live="polite">Без дополнительных услуг</span><button class="button" data-book>К бронированию</button></div></div>
+</section>
+<section id="location"><div class="wrap location">
+<div><h2>Как доехать</h2><p>Московская область, Истринский округ. Около часа от МКАД по Новорижскому шоссе без пробок.</p><p>Без машины удобно доехать до станции Истра и дальше на такси. Последние 3 км пути проходят по лесной дороге.</p><p>Заезд с 15:00, выезд до 12:00 по Москве.</p></div>
+<div class="gallery"><button data-view="2"><img loading="lazy" src="moh.webp" alt="Дом на лесной поляне"></button><button data-view="3"><img loading="lazy" src="camp.webp" alt="Костёр на берегу"></button><button data-view="5"><img loading="lazy" src="canoe.webp" alt="Утро у реки"></button></div>
+</div></section></main>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="mark.svg" width="68" height="48" alt="">затишье</a><p>Концепт для портфолио SAIN. Локация и цены условные, даты демонстрационные. Брони и списания не производятся.</p><button class="border-btn" data-book>Забронировать</button></div></footer>
+<dialog id="dialog"><div class="dialog-wrap"><button class="close" aria-label="Закрыть">×</button><div id="dialog-content"></div></div></dialog>
+<div style="display:flex;gap:24px;justify-content:center;color:#282828;background:#f8f7f4;padding:18px;font:600 14px Arial"><a style="color:inherit" href="../cases/glamping.html">← О проекте</a><a style="color:inherit" href="../#works">Все работы SAIN</a></div></body></html>

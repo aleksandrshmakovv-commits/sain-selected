@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СТВОР · Строительство деревянных домов и бань в Подмосковье</title>
+<meta name="description" content="Деревянные дома и бани в Москве и области. Выберите проект, изучите 3D-модель и рассчитайте стоимость строительства. Концепт SAIN.">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="hero.webp">
+<link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top"><img src="mark.svg" width="38" height="38" alt="">СТВОР</a>
+<nav id="menu"><a href="#projects">Проекты</a><a href="#model">Конструкция</a><a href="#estimate">Смета</a><a href="#build">Стройка</a></nav>
+<button class="solid" data-enquiry>Обсудить проект</button><button aria-controls="menu" aria-expanded="false" aria-label="Меню" id="toggle"><i></i><i></i></button>
+</div></header>
+<main id="top">
+<section class="wrap intro">
+<h1>Дома и бани<br>из дерева</h1>
+<div><p>Проектируем и строим в Москве и&nbsp;Подмосковье. От первого эскиза до чистовой отделки.</p><div class="links"><a class="solid" href="#estimate">Рассчитать стоимость</a><a class="line" href="#projects">Смотреть проекты</a></div></div>
+</section>
+<figure class="hero"><img fetchpriority="high" src="hero.webp" id="mainpic" alt="Одноэтажный деревянный дом с панорамным остеклением в сосновом лесу">
+<figcaption class="wrap"><span id="mainname" aria-live="polite">Сосна 112</span><div id="dots" aria-label="Слайды"><button aria-label="Сосна 112" aria-pressed="true"></button><button aria-label="Лён 78" aria-pressed="false"></button><button aria-label="Пар 36" aria-pressed="false"></button></div></figcaption></figure>
+<section class="wrap block" id="projects"><div class="row"><h2>Наши проекты</h2><div class="tabs" aria-label="Тип постройки"><button aria-pressed="true">Все</button><button aria-pressed="false">Дома</button><button aria-pressed="false">Бани</button></div></div>
+<div class="catalog"></div></section>
+<section class="model" id="model"><div class="wrap model-grid"><div class="model-text">
+<h2>Дом в разрезе</h2><p>Разберите «Сосну 112» по слоям. Потяните за модель, чтобы осмотреть дом с другой стороны.</p>
+<div class="explode"><input id="separate" type="range" min="0" max="100" step="1" value="65" aria-label="Степень разборки"><div class="row"><span>0%</span><output id="pct" for="separate">Разборка 65%</output><span>100%</span></div></div>
+<button id="assemble" aria-pressed="true"><i></i><span>Собрать дом</span></button>
+<div class="layers" id="layers" aria-label="Видимые слои модели"></div>
+</div>
+<div class="canvas-wrap"><canvas id="scene" tabindex="0" role="img" aria-label="Интерактивная 3D-модель загородного дома. Стрелки поворачивают дом, Home сбрасывает вид."></canvas>
+<div class="spin"><button data-turn="-1" aria-label="Повернуть влево">↶</button><button data-turn="0">Исходный вид</button><button data-turn="1" aria-label="Повернуть вправо">↷</button></div></div>
+</div></section>
+<section id="estimate" class="wrap block">
+<h2>Сколько стоит дом?</h2>
+<div class="est"><div class="calc"><label for="type">Что строим</label><select id="type"><option value="0">Дом</option><option value="1">Баня</option></select>
+<label for="area">Площадь</label><div class="slider"><div class="area"><output for="area">112</output> м²</div>
+<div><input type="range" id="area" min="36" max="240" value="112"><div class="row"><small id="min">36 м²</small><small id="max">240 м²</small></div></div></div>
+<fieldset><legend>Комплектация</legend><div class="options">
+<label><input name="package" type="radio" value="0" checked>Контур</label><label><input name="package" type="radio" value="1">Инженерия</label><label><input name="package" type="radio" value="2">Под ключ</label>
+</div><p id="spec"></p></fieldset></div>
+<div class="sum"><span>Стоимость от</span><output id="price" aria-live="polite">8 064 000 ₽</output><small id="rate"></small><button class="solid" data-enquiry>Запросить смету</button><p class="note">Ориентировочная цена. Подготовку участка и внешние коммуникации считаем отдельно.</p></div></div></section>
+<section class="wrap build" id="build">
+<h2>Как строим</h2>
+<div class="process"><figure><video src="projects.mp4" poster="len.webp" preload="none" playsinline controls muted aria-label="Видеопрезентация трёх проектов СТВОР"></video><figcaption>Видеообзор проектов · архитектурная визуализация</figcaption></figure>
+<div class="steps"><details open><summary>Проектирование</summary><p>2–4 недели. Изучаем участок, согласуем планировку и спецификацию. Фиксируем смету в договоре.</p></details>
+<details><summary>Производство</summary><p>3–5 недель. Готовим и маркируем элементы каркаса. Сверяем размеры и влажность древесины.</p></details>
+<details><summary>Строительство</summary><p>6–14 недель. Устанавливаем фундамент, собираем стены и кровлю. Завершаем работы по выбранной комплектации.</p></details>
+<details><summary>Сдача дома</summary><p>1–3 дня. Вместе проверяем дом по списку работ, передаём акты, паспорт дома и рекомендации по уходу.</p></details></div>
+<div class="guarantee">Гарантия<strong>10 лет</strong><p>на несущий каркас и фундамент</p><button class="line" data-guarantee>Условия гарантии</button></div></div></section>
+</main>
+<footer><div class="wrap row"><a class="logo" href="#top"><img src="mark.svg" width="38" height="38" alt="">СТВОР</a><span>Москва и Московская область</span><button class="solid" data-enquiry>Обсудить проект</button></div><div class="wrap legal">Концепт для портфолио SAIN. Проекты, цены, сроки и условия гарантии иллюстративны. Заявки не отправляются.</div></footer>
+<dialog id="modal"><div class="inside"><button class="close" aria-label="Закрыть">×</button><div id="dialog-content"></div></div></dialog>
+<div style="display:flex;gap:24px;justify-content:center;color:#282828;background:#f8f7f4;padding:18px;font:600 14px Arial"><a style="color:inherit" href="../cases/construction.html">← О проекте</a><a style="color:inherit" href="../#works">Все работы SAIN</a></div></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Инспекция · КАЛИБР</title><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="bench.css">
+<header><a class="logo" href="./"><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3"><circle cx="16" cy="16" r="11"/><path d="M0 16H32M16 0V32"/></svg>КАЛИБР</a><nav><a href="./" aria-current="page">Инспекция</a><a href="protocol.html" >Протокол <span id="count"></span></a></nav><span>Демо · Камера 01</span></header>
+<main><div class="work"><section><div class="stage">
+<canvas width="800" height="560" id="viewer" aria-label="Измерительный стол. В режиме царапины проведите линию по металлу"></canvas>
+<div class="bar"><span id="part"></span><button aria-pressed="true" id="layer">Разметка</button><button id="draw" aria-pressed="false">+ Царапина</button><button id="reset" disabled>Сброс</button></div></div>
+<div class="line"><h2>Образцы</h2><span id="hint">Серия МК-12 / 6 кадров</span></div><div id="strip"></div></section>
+<section class="right"><h1 id="result" aria-live="polite">Инспекция</h1>
+<label class="line">Допуск по размерам<select id="tol"><option value="0.4">±0,40 мм</option><option value="1">±1,00 мм</option><option value="2">±2,00 мм</option></select></label>
+<div id="report"></div><div class="actions"><button id="no">В брак</button><button id="yes">Принять</button></div>
+<p id="status" role="status">Решение принимает оператор. Запись только в этом браузере.</p>
+<details><summary>Как проходит проверка</summary><p>Демо на синтетических кадрах 800 × 560. Масштаб 5 пикселей на мм. Контрастные границы по двум центральным осям дают габариты и горизонтальный диаметр.</p><p>На рабочем поле выделяются связанные тёмные участки от 1,2 мм². Отношение главных осей от 4 означает царапину. Кромки и зоны у отверстий исключены. Допуск влияет только на размеры.</p><p>Локальные правила компьютерного зрения. Для цеха нужны калибровка, стабильный свет и проверка на размеченных деталях.</p></details>
+</section></div><dialog><form><h2 id="decision"></h2><p id="summary"></p><label>Комментарий оператора<textarea maxlength="160" rows="3" placeholder="Обоснуйте расхождение с проверкой"></textarea></label><div class="actions"><button type="button" id="cancel">Отмена</button><button type="submit">В протокол</button></div><p id="message" role="alert"></p></form></dialog></main><footer><span>КАЛИБР / Синтетические данные</span><a href="../cases/caliber.html">О проекте</a><a href="../">Портфолио SAIN ↗</a></footer>
+<script type="module" src="bench.js"></script></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5fb">
+  <meta name="description" content="План выездов клининговых бригад по Москве. Перераспределите заказы на схеме и шкале времени, сравните нагрузку, проверьте окна визитов.">
+  <title>Пересмена — диспетчер выездов</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="dispatch.css">
+  <script defer src="plan.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.7 8"/></symbol>
+    <symbol id="i-change" viewBox="0 0 24 24"><path d="M3 9V7a1 1 0 0 1 1-1h17m-4-4 4 4-4 4M21 15v2a1 1 0 0 1-1 1H3m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m3.5 12 5.5 5.5L20.5 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M4 9h16m-12 6 3 2 5-5"/></symbol>
+    <symbol id="i-shift" viewBox="0 0 24 24"><path d="M3 17c0-4 4-6 7-6h10m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 18v2M19 18v2M2 11l3-6q.4-1 1.5-1h11Q18.6 4 19 5l3 6v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM2 11h20M6 14h1m10 0h1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.1"/></symbol>
+  </svg>
+  <div class="shell">
+    <header class="top panel">
+      <div class="identity"><img src="mark.svg" width="44" height="38" alt="">Пересмена</div>
+      <span class="byline">Диспетчер выездов</span>
+      <span class="place">Москва · 14 декабря</span>
+      <button id="restart" class="reset text-button"><svg class="icon"><use href="#i-reset"/></svg>Сбросить</button>
+    </header>
+    <main>
+      <div class="toolbar">
+        <div class="headline"><h1 id="page-title" tabindex="-1">План на день</h1><p id="subtitle">12 заказов · 4 бригады</p></div>
+        <div class="group" id="settings">
+          <label for="absent">Не вышла</label>
+          <div class="select"><select id="absent"><option value="1">Бригада 1</option><option value="2">Бригада 2</option><option value="3" selected>Бригада 3</option><option value="4">Бригада 4</option></select><svg class="icon"><use href="#i-down"/></svg></div>
+          <button class="primary" id="solve"><svg class="icon"><use href="#i-change"/></svg>Пересобрать день</button>
+        </div>
+        <div class="group" id="review-actions" hidden>
+          <button class="outline" id="reject">Отмена</button>
+          <button class="primary" id="approve"><svg class="icon"><use href="#i-check"/></svg>Применить план</button>
+        </div>
+        <button class="outline" id="back" hidden><svg class="icon"><use href="#i-reset"/></svg>Отменить изменения</button>
+      </div>
+      <div id="metrics" class="panel metrics" hidden></div>
+      <div id="work">
+        <div id="workspace">
+          <div class="tabs" aria-label="Вид плана" role="group">
+            <button type="button" aria-controls="schedule" aria-pressed="true" id="show-schedule">Расписание</button>
+            <button type="button" aria-controls="map-panel" aria-pressed="false" id="show-map">Маршруты</button>
+          </div>
+          <div class="split">
+            <section id="schedule" class="panel">
+              <div class="panel-top">
+                <h2>Расписание</h2><span class="tz">МСК</span>
+                <span class="legend"><i></i>Дорога и ожидание</span>
+              </div>
+              <div id="timeline"></div>
+            </section>
+            <section id="map-panel" class="panel">
+              <div class="panel-top">
+                <h2>Маршруты</h2>
+                <div class="road" title="Время в пути">
+                  <svg class="icon"><use href="#i-car"/></svg>
+                  <select id="traffic" aria-label="Дорога между заказами">
+                    <option value="0">Без пробок</option><option value="1">Плотно</option><option value="2">Пробки</option>
+                  </select>
+                  <svg class="icon"><use href="#i-down"/></svg>
+                </div>
+                <button id="expand" class="icon-button" aria-label="Увеличить схему"><svg class="icon"><use href="#i-expand"/></svg></button>
+              </div>
+              <div id="map" class="map" aria-label="Схема маршрутов по Москве"></div>
+            </section>
+          </div>
+        </div>
+        <section class="panel changes" aria-labelledby="change-title">
+          <div class="panel-top"><h2 id="change-title">Нужна замена</h2><span id="count" class="count">3</span></div>
+          <div id="change-list"></div>
+        </section>
+      </div>
+      <div class="foot">
+        <span>Демо · Москва, 14 декабря · Условные адреса и время в пути</span>
+        <button id="about" class="text-button"><svg class="icon"><use href="#i-info"/></svg>Как устроен расчёт</button>
+      </div>
+    </main>
+  </div>
+  <dialog id="details" aria-labelledby="modal-title">
+    <div class="dialog-title">
+      <h2 id="modal-title">Сведения о выезде</h2>
+      <button class="icon-button" aria-label="Закрыть" id="dismiss" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+  <p id="announce" class="sr" role="status" aria-live="polite"></p>
+  <noscript>Чтобы пересобрать расписание, включите JavaScript в браузере.</noscript>
+<div style="display:flex;gap:24px;justify-content:center;color:#282828;background:#f8f7f4;padding:18px;font:600 14px Arial"><a style="color:inherit" href="../cases/dispatch.html">← О проекте</a><a style="color:inherit" href="../#works">Все работы SAIN</a></div></body>
+</html>
