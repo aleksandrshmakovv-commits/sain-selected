@@ -3,7 +3,7 @@ const menu=one('.menu')
 function toggle(v){menu.setAttribute('aria-expanded',String(v))}
 menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}})
 one('[data-about]').onclick=()=>one('#about').showModal()
 for(const d of all('dialog')){
  d.querySelector('.close').onclick=()=>d.close()
@@ -20,7 +20,7 @@ for(const b of all('[data-zoom]'))b.onclick=()=>{
  one('#zoom').showModal()
 }
 const groups=all('[data-group]')
-const categories=['all','sites','tools','art']
+const categories=['all','sites','tools','art','architecture']
 const url=new URL(location.href)
 function param(k,v){
  if(v===null)url.searchParams.delete(k);else url.searchParams.set(k,v)
@@ -32,7 +32,7 @@ if(groups.length){
  const cards=all('.card')
  function filter(k){
   if(!categories.includes(k))k='all'
-  mark(groups,categories.indexOf(k))
+  groups.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===k)))
   for(const c of cards){
    c.hidden=k!=='all'&&c.dataset.kind!==k
    c.href=c.getAttribute('href').split('?')[0]+(k!=='all'?'?from='+k:'')

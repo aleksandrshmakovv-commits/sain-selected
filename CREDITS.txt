@@ -401,3 +401,59 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+
+Архитектурная 3D-визуализация · Восемь зданий
+Самостоятельная демонстрационная серия, созданная с AI-инструментами. Визуализация в Blender 4.3.2 и Cycles. Места условны. Архитектурные ориентиры перечислены для справки. Конструктивные схемы концептуальны, без расчёта прочности. Применять их для строительства нельзя.
+
+
+Из реальных проектов заимствованы только общие архитектурные приёмы. Модели, озеленение и мебель созданы процедурно в Blender.
+HDR-панорамы Poly Haven использованы для освещения сцен. Лицензия CC0 1.0 — https://polyhaven.com/license
+
+01   Alloy   /   Бизнес-центр
+SOM  /  Root Center — городская площадь и масштаб фасадной сетки
+https://www.som.com/projects/%E4%B8%89%E4%B8%80%E6%A0%91%E6%A0%B9%E4%BA%92%E8%81%94%E6%80%BB%E9%83%A8-2/
+Poly Haven   /   Greg Zaal, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+02   Sirocco   /   Музей скульптуры
+Snøhetta  /  Theodore Roosevelt Presidential Library — земляные стены и переход между залами
+https://www.snohetta.com/news/theodore-roosevelt-presidential-library-construction-update
+Poly Haven   /   Greg Zaal, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/kloppenheim_06_puresky
+
+03   Lysa   /   Лесной дом
+Henning Larsen  /  Ørestad Church — тактильность деревянной обшивки и камерный масштаб
+https://www.henninglarsen.com/projects/orestad-church
+Poly Haven   /   Sergej Majboroda, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/autumn_field_puresky
+
+04   Onde   /   Апартаменты у моря
+Studio Gang  /  Kō‘ula — изгиб фасада и ориентация квартир на океан
+https://studiogang.com/projects/koula/
+Poly Haven   /   Greg Zaal   /   CC0 1.0
+https://polyhaven.com/a/kloofendal_43d_clear_puresky
+
+05   Coda   /   Концертный зал
+BIG  /  Suzhou Museum of Contemporary Art — силуэт общей кровли у кромки воды
+https://big.dk/news/suzhou-museum-of-contemporary-art-opens-to-the-public
+Poly Haven   /   Greg Zaal, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/qwantani_dusk_2_puresky
+
+06   Липки   /   Одноэтажный дом с гаражом
+ARCHON+  /  Dom w lilakach 4 (G) — низкая вальмовая крыша и встроенный гараж
+https://www.archon.pl/gotowe-projekty-domow-wydruk/pdf/42878?file_name=archon-dom-w-lilakach-4-g
+Poly Haven   /   Greg Zaal, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+07   Рябина   /   Двухэтажный кирпичный дом
+Neil Dusheiko Architects  /  Brackenbury House — масштаб двухэтажного дома и сочетание отделок
+https://www.archdaily.com/801350/brackenbury-house-neil-dusheiko-architects
+Poly Haven   /   Sergej Majboroda, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/autumn_field_puresky
+
+08   Веранда   /   Деревянный дом с мансардой
+Architectural Designs  /  Plan 62412DJ — крытое крыльцо и парные окна на скате крыши
+https://www.architecturaldesigns.com/house-plans/one-story-cottage-with-alternate-modern-farmhouse-exterior-62412dj
+Poly Haven   /   Greg Zaal, Jarod Guest   /   CC0 1.0
+https://polyhaven.com/a/qwantani_dusk_2_puresky
